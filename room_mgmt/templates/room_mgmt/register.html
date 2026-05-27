@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Management - Register</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center" style="min-height: 100vh; padding: 20px 0;">
+    <div class="card p-4 shadow-sm" style="width: 480px;">
+        <h3 class="text-center mb-3">🏨 Create Account</h3>
+        
+        {% if error %}
+        <div class="alert alert-danger py-2 text-center small">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-4 text-center border-bottom pb-3">
+                <label class="form-label d-block fw-bold mb-2">I am registering as a:</label>
+                <div class="form-check form-check-inline me-4">
+                    <input class="form-check-input" type="radio" name="role" id="roleCustomer" value="CUSTOMER" checked onclick="toggleFields()">
+                    <label class="form-check-label fw-semibold" for="roleCustomer">Guest / Customer</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="role" id="roleStaff" value="STAFF" onclick="toggleFields()">
+                    <label class="form-check-label fw-semibold" for="roleStaff">Hotel Staff</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold">Username</label>
+                <input type="text" name="username" class="form-control form-control-sm" required>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label small fw-bold">Account Email Address</label>
+                <input type="email" name="email" class="form-control form-control-sm" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-bold">Password</label>
+                <input type="password" name="password" class="form-control form-control-sm" required>
+            </div>
+
+            <div id="customerFields">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small text-muted">First Name</label>
+                        <input type="text" name="first_name" id="firstNameInput" class="form-control form-control-sm" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label small text-muted">Last Name</label>
+                        <input type="text" name="last_name" id="lastNameInput" class="form-control form-control-sm" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-muted">Personal Mobile Number</label>
+                    <input type="text" name="phone" class="form-control form-control-sm" placeholder="10-digit mobile">
+                </div>
+            </div>
+
+            <div id="staffFields" style="display: none;">
+                <div class="mb-3">
+                    <label class="form-label small text-primary fw-bold">Hotel Name</label>
+                    <input type="text" name="hotel_name" id="hotelNameInput" class="form-control form-control-sm" placeholder="e.g., Grand Palace Resort">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-primary fw-bold">Hotel Management Contact Number</label>
+                    <input type="text" name="hotel_number" id="hotelNumberInput" class="form-control form-control-sm" placeholder="Landline or official mobile">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small text-primary fw-bold">Owner Name</label>
+                    <input type="text" name="owner_name" id="ownerNameInput" class="form-control form-control-sm" placeholder="Full name of corporate owner/proprietor">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-success w-100 btn-sm mt-3 py-2 fw-bold">Complete Registration</button>
+        </form>
+        
+        <div class="text-center mt-3 small text-muted">
+            Already have an account? <a href="{% url 'login' %}" class="text-decoration-none">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleFields() {
+            var isCustomer = document.getElementById('roleCustomer').checked;
+            var customerDiv = document.getElementById('customerFields');
+            var staffDiv = document.getElementById('staffFields');
+            
+            // Inputs
+            var firstName = document.getElementById('firstNameInput');
+            var lastName = document.getElementById('lastNameInput');
+            var hotelName = document.getElementById('hotelNameInput');
+            var hotelNumber = document.getElementById('hotelNumberInput');
+            var ownerName = document.getElementById('ownerNameInput');
+
+            if (isCustomer) {
+                customerDiv.style.display = 'block';
+                staffDiv.style.display = 'none';
+                
+                // Adjust HTML validation requirements dynamically
+                firstName.required = true;
+                lastName.required = true;
+                hotelName.required = false;
+                hotelNumber.required = false;
+                ownerName.required = false;
+            } else {
+                customerDiv.style.display = 'none';
+                staffDiv.style.display = 'block';
+                
+                // Adjust HTML validation requirements dynamically
+                firstName.required = false;
+                lastName.required = false;
+                hotelName.required = true;
+                hotelNumber.required = true;
+                ownerName.required = true;
+            }
+        }
+    </script>
+</body>
+</html>
